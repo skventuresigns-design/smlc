@@ -1,0 +1,52 @@
+[
+    {
+        "county": "Clay County",
+        "state": "IL",
+        "coverage": "County-wide",
+        "county_level_sources": [
+            "Clay County jail",
+            "Police report",
+            "Clay County Hospital"
+        ],
+        "filtering_rule": "If no town name is mentioned, items default to Clay County root. If a specific town name is mentioned, items filter directly to that town.",
+        "towns": [
+            {
+                "town": "Flora",
+                "state": "IL",
+                "zip": "62839",
+                "mascots_and_teams": [
+                    "Flora Wolves",
+                    "Flora Pups",
+                    "Football"
+                ],
+                "schools_and_landmarks": [
+                    "Floyd Henson Jr High (aka FHJH)"
+                ]
+            },
+            {
+                "town": "Louisville",
+                "state": "IL",
+                "zip": "62858",
+                "mascots_and_teams": [
+                    "North Clay (aka NC)",
+                    "NC Indians",
+                    "NC Cardinals"
+                ],
+                "schools_and_landmarks": [
+                    "hwy 45",
+                    "Kinlou (Kinmundy Louisville blacktom)"
+                ]
+            },
+            {
+                "town": "Xenia",
+                "state": "IL",
+                "zip": "62899",
+                "mascots_and_teams": [],
+                "schools_and_landmarks": [
+                    "Xenia Manufacture",
+                    "Knapps Oil"
+                ]
+            }
+        ]
+    }
+]

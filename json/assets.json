@@ -1,0 +1,15 @@
+{
+    "site_metadata": {
+        "title": "Community Portal",
+        "last_updated": "2026-06-16 05:11"
+    },
+    "global_assets": {
+        "header_image": {
+            "id": "global_header_01",
+            "url": "https://raw.githubusercontent.com/skventuresigns-design/media/main/smlc-web.png",
+            "alt": "Community banner",
+            "link": "/"
+        },
+        "favicon": "./assets/images/favicon.ico"
+    }
+}

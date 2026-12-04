@@ -1,0 +1,135 @@
+{
+  "version_info": "v=1785165057",
+  "business_spotlights": {
+    "cities_towns_villages": {
+      "flora": {
+        "location": "Flora",
+        "title": "Our Flora",
+        "image_url": "https://ourflora.com/wp-content/uploads/2023/08/Ourflora.png",
+        "description": "Goto place for all infomration in the local community.",
+        "website_url": "https://ourflora.com"
+      },
+      "louisville": {
+        "location": "Louisville",
+        "title": "Zink Building Center",
+        "image_url": "https://www.zinks.com/uploads/1/8/3/5/18355399/editor/zbc-photo-2.jpeg?1524519977",
+        "description": "Very helpful, friendly, patient and professional! Extra shout out to Dylan, for cutting lumber for me on a short notice even though he was busy, he went back and forth between store customers and getting my lumber. All customers taken care of in a timely manner and everyone was happy!",
+        "website_url": "https://www.zinks.com"
+      },
+      "clay_city": {
+        "location": "Clay City",
+        "title": "Clay City Business & Community Spotlight",
+        "image_url": "https://townmapsusa.com/images/maps/map_of_clay_city_il.jpg",
+        "description": "Highlighting local trades, essential services, and community-first small businesses throughout Clay City, IL.",
+        "website_url": "https://werewolf3788.github.io/Testpages/clay-city.html"
+      },
+      "xenia": {
+        "location": "Xenia",
+        "title": "Xenia Local Commerce & Services",
+        "image_url": "https://townmapsusa.com/images/maps/map_of_xenia_il.jpg",
+        "description": "Featuring village retail, fueling stops, and regional agricultural support services across Xenia, IL.",
+        "website_url": "https://werewolf3788.github.io/Testpages/xenia.html"
+      },
+      "iola": {
+        "location": "Iola",
+        "title": "Iola Village Business & Agricultural Spotlight",
+        "image_url": "https://townmapsusa.com/images/maps/map_of_iola_il.jpg",
+        "description": "Showcasing family-owned farms, localized equipment services, and rural enterprise in Iola, IL.",
+        "website_url": "https://werewolf3788.github.io/Testpages/iola.html"
+      },
+      "sailor_springs": {
+        "location": "Sailor Springs",
+        "title": "Sailor Springs Local Merchant Directory",
+        "image_url": "https://townmapsusa.com/images/maps/map_of_sailor_springs_il.jpg",
+        "description": "Spotlighting rural commerce, historic landmarks, and independent trade services in Sailor Springs, IL.",
+        "website_url": "https://werewolf3788.github.io/Testpages/sailor-springs.html"
+      }
+    },
+    "civil_townships": {
+      "bible_grove": {
+        "location": "Bible Grove Township",
+        "title": "Bible Grove Township Agricultural & Local Trade",
+        "image_url": "https://townmapsusa.com/images/maps/map_of_bible_grove_il.jpg",
+        "description": "Spotlighting farming operations, seed supply, and local rural trade across Bible Grove Township.",
+        "website_url": "https://werewolf3788.github.io/Testpages/bible-grove.html"
+      },
+      "blair": {
+        "location": "Blair Township",
+        "title": "Blair Township Rural Enterprises",
+        "image_url": "https://townmapsusa.com/images/maps/map_of_blair_il.jpg",
+        "description": "Highlighting family agricultural producers and custom trade services throughout Blair Township.",
+        "website_url": "https://werewolf3788.github.io/Testpages/blair.html"
+      },
+      "clay_city_township": {
+        "location": "Clay City Township",
+        "title": "Clay City Township Business & Logistics",
+        "image_url": "https://townmapsusa.com/images/maps/map_of_clay_city_il.jpg",
+        "description": "Supporting local transportation, grain handling, and commercial shops across Clay City Township.",
+        "website_url": "https://werewolf3788.github.io/Testpages/clay-city.html"
+      },
+      "harter": {
+        "location": "Harter Township",
+        "title": "Harter Township Commercial & Industrial Hub",
+        "image_url": "https://ourflora.com/wp-content/uploads/2025/02/R.jpg",
+        "description": "Covering key commercial corridors, retail outlets, and industrial operations in Harter Township.",
+        "website_url": "https://werewolf3788.github.io/Testpages/harter.html"
+      },
+      "hoosier": {
+        "location": "Hoosier Township",
+        "title": "Hoosier Township Agricultural Operations",
+        "image_url": "https://townmapsusa.com/images/maps/map_of_hoosier_il.jpg",
+        "description": "Featuring grain storage, heavy machinery maintenance, and farm-first businesses in Hoosier Township.",
+        "website_url": "https://werewolf3788.github.io/Testpages/hoosier.html"
+      },
+      "larkinsburg": {
+        "location": "Larkinsburg Township",
+        "title": "Larkinsburg Township Local Services",
+        "image_url": "https://townmapsusa.com/images/maps/map_of_larkinsburg_il.jpg",
+        "description": "Spotlighting small business providers, agricultural transport, and rural trades in Larkinsburg Township.",
+        "website_url": "https://werewolf3788.github.io/Testpages/larkinsburg.html"
+      },
+      "louisville_township": {
+        "location": "Louisville Township",
+        "title": "Louisville Township Business Network",
+        "image_url": "https://townmapsusa.com/images/maps/map_of_louisville_il.jpg",
+        "description": "Centralizing county services, retail shops, and essential local contractors within Louisville Township.",
+        "website_url": "https://werewolf3788.github.io/Testpages/louisville.html"
+      },
+      "oskaloosa": {
+        "location": "Oskaloosa Township",
+        "title": "Oskaloosa Township Farm & Rural Trade",
+        "image_url": "https://townmapsusa.com/images/maps/map_of_oskaloosa_il.jpg",
+        "description": "Featuring agricultural supplies, livestock support, and rural service providers in Oskaloosa Township.",
+        "website_url": "https://werewolf3788.github.io/Testpages/oskaloosa.html"
+      },
+      "pixley": {
+        "location": "Pixley Township",
+        "title": "Pixley Township Local Enterprise",
+        "image_url": "https://townmapsusa.com/images/maps/map_of_pixley_il.jpg",
+        "description": "Highlighting local farms, equipment maintenance, and rural commerce in Pixley Township.",
+        "website_url": "https://werewolf3788.github.io/Testpages/pixley.html"
+      },
+      "songer": {
+        "location": "Songer Township",
+        "title": "Songer Township Agriculture & Trade Spotlight",
+        "image_url": "https://townmapsusa.com/images/maps/map_of_songer_il.jpg",
+        "description": "Focusing on local farm production, specialty trade services, and community support in Songer Township.",
+        "website_url": "https://werewolf3788.github.io/Testpages/songer.html"
+      },
+      "stanford": {
+        "location": "Stanford Township",
+        "title": "Stanford Township Business & Farming Directory",
+        "image_url": "https://townmapsusa.com/images/maps/map_of_stanford_il.jpg",
+        "description": "Spotlighting regional agricultural hubs, logistics, and local business operators in Stanford Township.",
+        "website_url": "https://werewolf3788.github.io/Testpages/stanford.html"
+      },
+      "xenia_township": {
+        "location": "Xenia Township",
+        "title": "Xenia Township Commerce & Convenience",
+        "image_url": "https://townmapsusa.com/images/maps/map_of_xenia_il.jpg",
+        "description": "Covering convenience stops, agricultural logistics, and local merchants across Xenia Township.",
+        "website_url": "https://werewolf3788.github.io/Testpages/xenia.html"
+      }
+    }
+  }
+}
