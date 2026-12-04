@@ -33,6 +33,6 @@ jobs:
 
       - name: Run iCal Sync Script
         env:
-          FIREBASE_KEY_ID: ${{ secrets.FIREBASE_KEY_ID }}
+          FIREBASE_KEY_ID: ${{ secrets.FIREBASE_PRIVATE_KEY_ID }}
           FIREBASE_PRIVATE_KEY: ${{ secrets.FIREBASE_KEY }}
         run: node sync-ical.js
