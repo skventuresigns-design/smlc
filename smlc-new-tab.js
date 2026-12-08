@@ -1,16 +1,21 @@
 /* ==========================================================================
    File: smlc-new-tab.js
-   Makes every link on the page open in a new tab. It acts at click time, so it
-   also covers links that other scripts add later. In-page jumps (#...) and
-   email / phone / text links are left alone so they don't leave a blank tab.
-   In the installed app, links within the site stay in the app window.
+   Opens links that leave this site in a new tab. Links to our own pages
+   (the town menu, Business Directory, gallery, and so on) stay in the same
+   tab, so navigating the site no longer spawns windows.
+   In-page jumps (#...), email and phone links are left alone.
    ========================================================================== */
-var smlcStandalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
 document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a || a.hasAttribute('download')) return;
-    if (/^\s*(#|javascript:|mailto:|tel:|sms:|data:)/i.test(a.getAttribute('href'))) return;
-    if (smlcStandalone && a.origin === location.origin) return;
+    var href = a.getAttribute('href');
+    if (/^\s*(#|javascript:|mailto:|tel:|sms:|data:)/i.test(href)) return;
+
+    var absolute;
+    try { absolute = new URL(a.href, location.href); } catch (err) { return; }
+    if (absolute.host === location.host) return;   // our own page: stay in this tab
+
     a.target = '_blank';
-    a.relList.add('noopener', 'noreferrer');
+    a.relList.add('noopener');
+    a.relList.add('noreferrer');
 }, true);
