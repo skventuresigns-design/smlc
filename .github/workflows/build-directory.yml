@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: Claude-Test
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: 24.x
@@ -32,4 +32,4 @@ jobs:
           git add directory.html data/directory.json
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "Directory: rebuild from Firestore"
-          git push origin HEAD:Claude-Test
+          git push origin HEAD:main
