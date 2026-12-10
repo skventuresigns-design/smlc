@@ -172,11 +172,11 @@
             <ul class="nav-links" id="nav-links">
                 <li><a href="index.html" class="active">Home</a></li>
                 <li><a href="clay-city.html">Clay City</a></li>
-                <li><a href="https://www.ourflora.com" target="_blank" rel="noopener">Flora</a></li>
+                <li><a href="flora.html">Flora</a></li>
                 <li><a href="louisville.html">Louisville</a></li>
                 <li><a href="sailor-springs.html">Sailor Springs</a></li>
                 <li><a href="xenia.html">Xenia</a></li>
-                <li><a href="directory.html">Business Directory</a></li>
+                <li><a href="https://clay-county-business-directory.supportmylocalcommunity.com/">Business Directory</a></li>
             </ul>
         </nav>
     <main id="main-content">
@@ -392,7 +392,7 @@
 <details><summary><h3>What towns are in Clay County, Illinois?</h3></summary><p>Clay County&#x27;s incorporated towns are the city of Flora and the villages of Louisville, Clay City, Xenia, Iola and Sailor Springs. Louisville is the county seat and Flora is the largest city.</p></details>
 <details><summary><h3>What time zone is Clay County, IL in?</h3></summary><p>Clay County, Illinois is in the Central Time Zone. Every event and time on Support My Local Community is shown in Central Time.</p></details>
 <details><summary><h3>How do I add an event to the Clay County calendar?</h3></summary><p>Submit it for free at https://www.supportmylocalcommunity.com/submit-event. Events with a date, time and place show up on the county calendar and on the matching town page. <a href="https://www.supportmylocalcommunity.com/submit-event">Submit an event &rarr;</a></p></details>
-<details><summary><h3>How do I find a local business in Clay County?</h3></summary><p>Use the Clay County Business Directory. It lists phone numbers, addresses, hours and offers for businesses, services, churches and offices in every town. <a href="directory.html">Business directory &rarr;</a></p></details>
+<details><summary><h3>How do I find a local business in Clay County?</h3></summary><p>Use the Clay County Business Directory. It lists phone numbers, addresses, hours and offers for businesses, services, churches and offices in every town. <a href="https://clay-county-business-directory.supportmylocalcommunity.com/">Business directory &rarr;</a></p></details>
 <details><summary><h3>Is there a Support My Local Community app?</h3></summary><p>Yes. It&#x27;s free and installs from your browser on iPhone, Android or a computer, with nothing to download from an app store. It keeps working with no signal. <a href="install.html">Install the app &rarr;</a></p></details>
 <details><summary><h3>How do I contact Support My Local Community?</h3></summary><p>Email info@supportmylocalcommunity.com.</p></details>
 </section>
@@ -446,7 +446,7 @@
             if (/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(s)) return "https://" + s;
             return "";
         }
-        // Name -> directory.html#id when the business is in the Clay County Business Directory (exact name match)
+        
         function smlcDirKey(n) { return String(n || "").toLowerCase().replace(/&/g, " and ").replace(/\b(the|inc|llc|co|company|corp|corporation)\b\.?/g, " ").replace(/[^a-z0-9]/g, ""); }
         let smlcDirIdx = null;
         function smlcDirectoryLinkFor(name) {
@@ -457,8 +457,8 @@
             const toIdx = list => { const idx = {}; (list || []).forEach(b => { if (b && b.id && b.name) idx[smlcDirKey(b.name)] = b.id; }); return idx; };
             if (!smlcDirIdx) smlcDirIdx = fetch(FS).then(r => r.ok ? r.json() : Promise.reject())
                 .then(d => { const l = fromFs((d.fields || {}).businesses); if (!l || !l.length) throw 0; return toIdx(l); })
-                .catch(() => fetch("data/directory.json").then(r => r.ok ? r.json() : { businesses: [] }).then(p => toIdx(p.businesses)).catch(() => ({})));
-            return smlcDirIdx.then(idx => idx[smlcDirKey(name)] ? "directory.html#" + encodeURIComponent(idx[smlcDirKey(name)]) : "");
+                .catch(() => ({}));
+            return smlcDirIdx.then(idx => idx[smlcDirKey(name)] ? 'https://clay-county-business-directory.supportmylocalcommunity.com/' : '');
         }
         function driveToImage(u) {
             const s = safeUrl(u);

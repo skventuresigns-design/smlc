@@ -22,7 +22,7 @@ var EXT_MAX = 250;
 // Saved on install so the app opens offline even before these pages were visited
 var CORE = [
     './', 'index.html', 'flora.html', 'louisville.html', 'clay-city.html', 'sailor-springs.html', 'xenia.html',
-    'directory.html', 'gallery.html', 'update-gas.html', 'share-photos.html', 'install.html',
+    'https://clay-county-business-directory.supportmylocalcommunity.com/', 'gallery.html', 'update-gas.html', 'share-photos.html', 'install.html',
     'universaltown.js', 'smlc-device-prefs.js', 'smlc-new-tab.js', 'smlc-app.js', 'smlc-stations.js', 'smlc-community.js',
     'smlc-bookmarks.js', 'smlc-photos-config.js', 'smlc-offers.js', 'smlc-directory-render.js',
     'home.css', 'index.css', 'flora.css', 'louisville.css', 'clay-city.css', 'sailor-springs.css', 'xenia.css',
