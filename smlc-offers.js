@@ -65,9 +65,8 @@
         }
         return fetch(FS_DOC).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
             .then(function (doc) { var b = fromFs((doc.fields || {}).businesses); if (!b || !b.length) throw new Error('empty'); return save(b); })
-            .catch(function () {
-                return fetch(BASE + 'data/directory.json').then(function (r) { return r.ok ? r.json() : { businesses: [] }; })
-                    .then(function (pub) { return save(pub.businesses); });
+                       .catch(function () {
+                return save([]);
             });
     }
 

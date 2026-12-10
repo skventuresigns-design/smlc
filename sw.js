@@ -26,8 +26,7 @@ var CORE = [
     'universaltown.js', 'smlc-device-prefs.js', 'smlc-new-tab.js', 'smlc-app.js', 'smlc-stations.js', 'smlc-community.js',
     'smlc-bookmarks.js', 'smlc-photos-config.js', 'smlc-offers.js', 'smlc-directory-render.js',
     'home.css', 'index.css', 'flora.css', 'louisville.css', 'clay-city.css', 'sailor-springs.css', 'xenia.css',
-    'data/directory.json', 'manifest.webmanifest',
-    'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'
+    'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'
 ];
 
 // Inside WordPress the SMLC Connect plugin sets these before this file: the WordPress page
