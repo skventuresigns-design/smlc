@@ -6,6 +6,11 @@
 
 :root {
   --flora-blue: #0258A3; --flora-orange: #FE4E02; --flora-black: #000;
+  --town-primary: #0258A3; --town-primary-rgb: 2,88,163;
+  --town-primary-light: #3182CE; --town-primary-light-rgb: 49,130,206;
+  --town-accent: #FE4E02; --town-accent-rgb: 254,78,2; --town-accent-dark: #C93D02;
+  --town-on-accent: #FFFFFF; --town-accent-on-light: #0258A3;
+  --town-tint: #D6E6F5; --town-tint-dark-mode: #8FB4D4;
   --primary: #0258A3; --link-bright-blue: #3182CE;
   --container-width: 96%; --content-max: 1680px;
   --card-surface-bg: #fffdf5; --card-article-bg: #fff;
