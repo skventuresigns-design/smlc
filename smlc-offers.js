@@ -5,7 +5,7 @@
    When a PREMIUM business in the Clay County Business Directory has an offer (Master
    Data columns "offer" + optional "validuntil"), a small card slides in at the
    bottom corner: OFFER badge, logo, business name and the offer. Tapping it
-   opens directory.html at that business. Several offers rotate every 8 seconds.
+   opens Business directory at that business. Several offers rotate every 8 seconds.
    The X hides it for the rest of the visit. Offers past their "valid until"
    date (Central Time) never show.
 
@@ -106,7 +106,7 @@
 
         function paint() {
             var o = offers[i % offers.length];
-            link.href = BASE + 'directory.html#' + encodeURIComponent(o.id);
+            link.href = 'https://clay-county-business-directory.supportmylocalcommunity.com/';
             link.setAttribute('data-name', o.name);
             link.innerHTML = '<img src="' + esc(o.image) + '" alt="" width="58" height="58" onerror="this.style.visibility=\'hidden\'">' +
                 '<span class="b">Offer' + (offers.length > 1 ? ' ' + ((i % offers.length) + 1) + '/' + offers.length : '') + '</span>' +
