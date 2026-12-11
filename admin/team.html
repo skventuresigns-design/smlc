@@ -185,7 +185,7 @@
 (function () {
     'use strict';
     var P = window.SMLC_PHOTOS;
-    var REPO = 'Werewolf3788/SMLC', BRANCH = 'Claude-Test';
+    var REPO = 'skventuresigns-design/SMLC', BRANCH = 'main';
     var $ = function (id) { return document.getElementById(id); };
     var esc = function (v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 
@@ -202,7 +202,7 @@
         auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function (e) {
             if (e && e.code === 'auth/popup-blocked') return auth.signInWithRedirect(new firebase.auth.GoogleAuthProvider());
             $('signin-status').textContent = '❌ ' + (e && e.code === 'auth/unauthorized-domain'
-                ? 'This web address is not allowed yet. In Firebase: Authentication → Settings → Authorized domains → add werewolf3788.github.io.'
+                ? 'This web address is not allowed yet. In Firebase: Authentication → Settings → Authorized domains → add supportmylocalcommunity.com.'
                 : (e && e.message) || 'Sign-in failed.');
         });
     };
