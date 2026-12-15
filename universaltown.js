@@ -3138,10 +3138,41 @@ function escapeHtmlText(str) {
     return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
+// Pictures for the menu links built into the page. The menu shows them at once,
+// before Firebase answers, and keeps them when the connection is slow or off.
+const SMLC_FALLBACK_MENU_ICONS = [
+    ['index', 'images/smlc-banner.png'],
+    ['clay-city', 'images/clay-county-map-of-clay-city.jpg'],
+    ['flora', 'images/Ourflora.png'],
+    ['louisville', 'images/northclay.jpeg'],
+    ['sailor-springs', 'images/clay-county-map-of-sailor-springs.jpg'],
+    ['xenia', 'images/xenia-sign.jpeg']
+];
+
+function smlcSeedFallbackMenuIcons() {
+    document.querySelectorAll('#dynamic-menu-links a').forEach(a => {
+        if (a.querySelector('img.menu-thumb-icon')) return;
+        const href = (a.getAttribute('href') || '').split('?')[0].split('#')[0];
+        const file = (href.split('/').pop().replace(/\.html?$/i, '') || 'index').toLowerCase();
+        const hit = SMLC_FALLBACK_MENU_ICONS.find(x => x[0] === file);
+        if (!hit) return;
+        const img = document.createElement('img');
+        img.className = 'menu-thumb-icon';
+        img.alt = '';
+        img.onerror = () => img.remove();
+        img.src = hit[1];
+        a.insertBefore(img, a.firstChild);
+    });
+}
+
 function collectNavItems() {
     if (Array.isArray(window.smlcMenuItems) && window.smlcMenuItems.length) return window.smlcMenuItems;
+    smlcSeedFallbackMenuIcons();
     const links = Array.from(document.querySelectorAll('#dynamic-menu-links a'));
-    return links.map(a => ({ name: (a.textContent || '').trim(), href: a.getAttribute('href') || '#', target: a.getAttribute('target') || '_self', img: '' }));
+    return links.map(a => {
+        const icon = a.querySelector('img.menu-thumb-icon');
+        return { name: (a.textContent || '').trim(), href: a.getAttribute('href') || '#', target: a.getAttribute('target') || '_self', img: icon ? (icon.getAttribute('src') || '') : '' };
+    });
 }
 
 function classifyNavItems(items) {
