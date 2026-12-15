@@ -13,7 +13,7 @@
      isn't a plain GET request.
    Any connection counts: Wi-Fi, cell data, a hotspot or Bluetooth tethering.
    ========================================================================== */
-var SMLC_SW_VERSION = 'smlc-v3';
+var SMLC_SW_VERSION = 'smlc-v4';
 var PAGES = 'smlc-pages-' + SMLC_SW_VERSION;
 var FILES = 'smlc-files-' + SMLC_SW_VERSION;
 var EXT = 'smlc-ext-' + SMLC_SW_VERSION;
@@ -54,17 +54,24 @@ function timeout(ms) { return new Promise(function (_, rej) { setTimeout(functio
 
 // Internet first (with a time limit), saved copy when offline
 function networkFirst(req, cacheName, ms) {
-    return Promise.race([fetch(req), timeout(ms)]).then(function (res) {
+    var net = fetch(req).then(function (res) {
         if (res && (res.ok || res.type === 'opaque')) {
             var copy = res.clone();
             caches.open(cacheName).then(function (c) { c.put(req, copy); });
         }
         return res;
+    });
+    return Promise.race([net, timeout(ms)]).then(function (res) {
+        return res;
     }).catch(function () {
         return caches.match(req, { ignoreSearch: req.mode === 'navigate' }).then(function (hit) {
             if (hit) return hit;
-            if (req.mode === 'navigate') return caches.match('index.html');   // never a blank screen
-            return Response.error();
+            if (req.mode === 'navigate') {                                 // never a blank screen
+                return caches.match('index.html').then(function (home) {
+                    return home || net.catch(function () { return Response.error(); });
+                });
+            }
+            return net.catch(function () { return Response.error(); });    // slow is not dead: wait for the network
         });
     });
 }
