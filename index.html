@@ -465,6 +465,34 @@
             const m = s.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=view&)?id=)([\w-]+)/);
             return m ? "https://drive.google.com/thumbnail?id=" + m[1] + "&sz=w1600" : s;
         }
+
+                // Pictures for the home menu links. They show at once, before Firebase answers,
+        // and stay when the connection is slow or off.
+        const SMLC_HOME_MENU_ICONS = {
+            home: 'images/smlc-banner.png',
+            claycity: 'images/clay-county-map-of-clay-city.jpg',
+            flora: 'images/Ourflora.png',
+            louisville: 'images/northclay.jpeg',
+            xenia: 'images/xenia-sign.jpeg',
+            sailorsprings: 'images/clay-county-map-of-sailor-springs.jpg'
+        };
+        function smlcHomeMenuIcon(name) {
+            return SMLC_HOME_MENU_ICONS[String(name || '').toLowerCase().replace(/[^a-z]/g, '')] || '';
+        }
+        function smlcSeedHomeMenuIcons() {
+            document.querySelectorAll('#nav-links a').forEach(a => {
+                if (a.querySelector('img.menu-thumb-icon')) return;
+                const src = smlcHomeMenuIcon(a.textContent);
+                if (!src) return;
+                const img = document.createElement('img');
+                img.className = 'menu-thumb-icon';
+                img.alt = '';
+                img.onerror = () => img.remove();
+                img.src = src;
+                a.insertBefore(img, a.firstChild);
+            });
+        }
+
         function setFavicon(url) {
             document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]').forEach(l => {
                 l.href = url; l.removeAttribute("type");
@@ -513,6 +541,7 @@
         /* ===================== HAMBURGER (Scott's) ===================== */
         const hamburger = document.getElementById("hamburger");
         const navLinks = document.getElementById("nav-links");
+        smlcSeedHomeMenuIcons();
         hamburger.addEventListener("click", () => {
             const open = navLinks.classList.toggle("open");
             hamburger.setAttribute("aria-expanded", open ? "true" : "false");
@@ -578,7 +607,7 @@
                 a.href = href;
                 if (/^https?:\/\//i.test(href) && !href.includes(location.host)) { a.target = "_blank"; a.rel = "noopener"; }
                 if (isCurrentPage(it)) a.className = "active";
-                const icon = driveToImage(it.imageUrl);
+                const icon = driveToImage(it.imageUrl) || smlcHomeMenuIcon(it.town || it.name);
                 if (icon) {
                     const img = document.createElement("img");
                     img.className = "menu-thumb-icon";
